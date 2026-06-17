@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Google Fonts - Space Mono (monospace futurista) + Inter (legível) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Neon Cyberpunk Palette */
+  --neon-green: #00ff88;
+  --neon-magenta: #ff006e;
+  --neon-orange: #ff9500;
+  --neon-cyan: #00d9ff;
+  --dark-bg: #0a0e27;
+  --dark-card: #1a1f3a;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0d0;
+  
+  --primary: #00ff88;
+  --primary-foreground: #0a0e27;
+  --sidebar-primary: #00ff88;
+  --sidebar-primary-foreground: #0a0e27;
+  --chart-1: #00ff88;
+  --chart-2: #ff006e;
+  --chart-3: #ff9500;
+  --chart-4: #00d9ff;
+  --chart-5: #ff006e;
+  --radius: 0.65rem;
+  --background: #0a0e27;
+  --foreground: #e0e0ff;
+  --card: #1a1f3a;
+  --card-foreground: #e0e0ff;
+  --popover: #1a1f3a;
+  --popover-foreground: #e0e0ff;
+  --secondary: #ff006e;
+  --secondary-foreground: #e0e0ff;
+  --muted: #a0a0d0;
+  --muted-foreground: #e0e0ff;
+  --accent: #00ff88;
+  --accent-foreground: #0a0e27;
+  --destructive: #ff006e;
+  --destructive-foreground: #e0e0ff;
+  --border: rgba(0, 255, 136, 0.2);
+  --input: rgba(26, 31, 58, 0.8);
+  --ring: #00ff88;
+  --sidebar: #1a1f3a;
+  --sidebar-foreground: #e0e0ff;
+  --sidebar-accent: #00ff88;
+  --sidebar-accent-foreground: #0a0e27;
+  --sidebar-border: rgba(0, 255, 136, 0.2);
+  --sidebar-ring: #00ff88;
+}
+
+.dark {
+  /* Neon Cyberpunk Dark Mode (Default) */
+  --primary: #00ff88;
+  --primary-foreground: #0a0e27;
+  --sidebar-primary: #00ff88;
+  --sidebar-primary-foreground: #0a0e27;
+  --background: #0a0e27;
+  --foreground: #e0e0ff;
+  --card: #1a1f3a;
+  --card-foreground: #e0e0ff;
+  --popover: #1a1f3a;
+  --popover-foreground: #e0e0ff;
+  --secondary: #ff006e;
+  --secondary-foreground: #e0e0ff;
+  --muted: #a0a0d0;
+  --muted-foreground: #e0e0ff;
+  --accent: #00ff88;
+  --accent-foreground: #0a0e27;
+  --destructive: #ff006e;
+  --destructive-foreground: #e0e0ff;
+  --border: rgba(0, 255, 136, 0.2);
+  --input: rgba(26, 31, 58, 0.8);
+  --ring: #00ff88;
+  --chart-1: #00ff88;
+  --chart-2: #ff006e;
+  --chart-3: #ff9500;
+  --chart-4: #00d9ff;
+  --chart-5: #ff006e;
+  --sidebar: #1a1f3a;
+  --sidebar-foreground: #e0e0ff;
+  --sidebar-accent: #00ff88;
+  --sidebar-accent-foreground: #0a0e27;
+  --sidebar-border: rgba(0, 255, 136, 0.2);
+  --sidebar-ring: #00ff88;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  /* Neon Glow Effect */
+  .neon-glow {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8), 0 0 20px rgba(0, 255, 136, 0.4);
+  }
+  .neon-glow-magenta {
+    text-shadow: 0 0 10px rgba(255, 0, 110, 0.8), 0 0 20px rgba(255, 0, 110, 0.4);
+  }
+  .glow-border {
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.6), inset 0 0 20px rgba(0, 255, 136, 0.1);
+  }
+  .glow-border-magenta {
+    border: 2px solid #ff006e;
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.6), inset 0 0 20px rgba(255, 0, 110, 0.1);
+  }
+  .glow-border-orange {
+    border: 2px solid #ff9500;
+    box-shadow: 0 0 20px rgba(255, 149, 0, 0.6), inset 0 0 20px rgba(255, 149, 0, 0.1);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  /* Neon Button Styles */
+  .btn-neon {
+    @apply px-6 py-3 font-semibold rounded-lg transition-all duration-150;
+    background: linear-gradient(135deg, #00ff88, #00d9ff);
+    color: #0a0e27;
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5), inset 0 0 20px rgba(0, 255, 136, 0.1);
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.8), inset 0 0 30px rgba(0, 255, 136, 0.2);
+    transform: scale(1.02);
+  }
+  .btn-neon:active {
+    transform: scale(0.97);
+  }
+  /* Breathing Animation */
+  @keyframes breathing {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+  .breathing {
+    animation: breathing 3s ease-in-out infinite;
+  }
+  /* Glow Pulse */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); }
+  }
+  .glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+  /* Scroll Reveal Animation */
+  @keyframes scroll-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .scroll-reveal {
+    animation: scroll-reveal 0.6s ease-out forwards;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
